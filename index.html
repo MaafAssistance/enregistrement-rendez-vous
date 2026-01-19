@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <title>Maaf Assistance - Enregistrement RDV</title>
+    <style>
+        /* Design simplifié CNSS */
+        body { font-family: sans-serif; background: #f4f7f6; padding: 20px; display: flex; justify-content: center; }
+        .card { background: white; padding: 30px; border-radius: 10px; box-shadow: 0 4px 10px rgba(0,0,0,0.1); width: 100%; max-width: 500px; border-top: 8px solid #1a4a7c; }
+        h2 { color: #1a4a7c; text-align: center; }
+        .group { margin-bottom: 15px; }
+        label { display: block; font-weight: bold; margin-bottom: 5px; }
+        input { width: 100%; padding: 12px; border: 1px solid #ccc; border-radius: 5px; box-sizing: border-box; font-size: 16px; }
+        .btn { width: 100%; padding: 15px; background: #1a4a7c; color: white; border: none; border-radius: 5px; font-weight: bold; cursor: pointer; font-size: 18px; }
+        .btn:hover { background: #123456; }
+    </style>
+</head>
+<body>
+
+<div class="card">
+    <h2>Rappel de RDV </h2>
+    <p style="text-align: center;">Enregistrez votre rendez-vous ci-dessous :</p>
+
+    <form id="cnss-form">
+        <div class="group">
+            <label>Nom complet</label>
+            <input type="text" name="fullname" required placeholder="Votre nom">
+        </div>
+        <div class="group">
+            <label>Téléphone WhatsApp</label>
+            <input type="tel" name="phone" required placeholder="Ex: +229 ...">
+        </div>
+        <div class="group">
+            <label>Date du RDV</label>
+            <input type="date" name="appointment_date" required>
+        </div>
+        <div class="group">
+            <label>Heure du RDV</label>
+            <input type="time" name="appointment_time" required>
+        </div>
+        <div class="group">
+            <label>Lieu du RDV</label>
+            <input type="lieu" name="lieu" required>
+        </div>
+        <div class="group">
+            <label>Proche WhatsApp</label>
+            <input type="tel" name="phone-proche" required placeholder="Ex: +229 ...">
+        </div>
+        <button type="submit" class="btn" id="submit-btn">M'ENREGISTRER</button>
+    </form>
+</div>
+
+<script>
+  const form = document.getElementById('cnss-form');
+  const btn = document.getElementById('submit-btn');
+
+  form.addEventListener("submit", e => {
+    e.preventDefault();
+    btn.innerHTML = "Envoi en cours...";
+    btn.disabled = true;
+
+    // REMPLACEZ LE LIEN CI-DESSOUS PAR VOTRE LIEN SHEETDB
+    fetch('https://sheetdb.io/api/v1/4sazal1s2mddg', {
+        method : 'POST',
+        body: new FormData(document.getElementById("cnss-form")),
+    }).then(res => {
+        alert('Succès ! Votre rendez-vous est enregistré.');
+        form.reset();
+        btn.innerHTML = "M'ENREGISTRER";
+        btn.disabled = false;
+    }).catch(err => {
+        alert('Erreur technique. Réessayez plus tard.');
+        btn.disabled = false;
+    });
+  });
+</script>
+
+</body>
+</html>
